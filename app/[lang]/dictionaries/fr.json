@@ -1,0 +1,40 @@
+{
+  "nav": {
+    "catalogue": "Catalogue"
+  },
+  "catalogue": {
+    "title": "Pokédex",
+    "subtitle": "Tous les Pokémon, leurs types et leurs stats."
+  },
+  "pagination": {
+    "previous": "← Précédent",
+    "next": "Suivant →",
+    "page": "Page",
+    "of": "/"
+  },
+  "pokemon": {
+    "back": "← Retour au catalogue",
+    "description": "Description",
+    "height": "Taille",
+    "weight": "Poids",
+    "abilities": "Talents",
+    "hidden": "(caché)",
+    "no_description": "Aucune description disponible.",
+    "stats": "Statistiques de base",
+    "moves": "Attaques",
+    "moves_level": "Par montée de niveau",
+    "moves_machine": "Par CT / CS",
+    "moves_egg": "Œuf",
+    "moves_tutor": "Tuteur",
+    "moves_other": "Autre",
+    "level_abbr": "Niv.",
+    "stat_names": {
+      "hp": "PV",
+      "attack": "Attaque",
+      "defense": "Défense",
+      "special-attack": "Att. Spé.",
+      "special-defense": "Déf. Spé.",
+      "speed": "Vitesse"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+const TYPE_NAMES: Record<string, Record<string, string>> = {
+  fr: {
+    normal:   'Normal',
+    fire:     'Feu',
+    water:    'Eau',
+    grass:    'Plante',
+    electric: 'Électrik',
+    ice:      'Glace',
+    fighting: 'Combat',
+    poison:   'Poison',
+    ground:   'Sol',
+    flying:   'Vol',
+    psychic:  'Psy',
+    bug:      'Insecte',
+    rock:     'Roche',
+    ghost:    'Spectre',
+    dragon:   'Dragon',
+    dark:     'Ténèbres',
+    steel:    'Acier',
+    fairy:    'Fée',
+  },
+  en: {
+    normal:   'Normal',
+    fire:     'Fire',
+    water:    'Water',
+    grass:    'Grass',
+    electric: 'Electric',
+    ice:      'Ice',
+    fighting: 'Fighting',
+    poison:   'Poison',
+    ground:   'Ground',
+    flying:   'Flying',
+    psychic:  'Psychic',
+    bug:      'Bug',
+    rock:     'Rock',
+    ghost:    'Ghost',
+    dragon:   'Dragon',
+    dark:     'Dark',
+    steel:    'Steel',
+    fairy:    'Fairy',
+  },
+}
+
+export function getTypeName(type: string, lang: string): string {
+  return TYPE_NAMES[lang]?.[type] ?? TYPE_NAMES.en[type] ?? type
+}

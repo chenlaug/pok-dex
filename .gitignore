@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Claude and Ia
+.agents/
+CLAUDE.mb
+skills-lock.json

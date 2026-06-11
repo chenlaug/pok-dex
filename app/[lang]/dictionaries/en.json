@@ -1,0 +1,40 @@
+{
+  "nav": {
+    "catalogue": "Catalogue"
+  },
+  "catalogue": {
+    "title": "Pokédex",
+    "subtitle": "All Pokémon, their types and stats."
+  },
+  "pagination": {
+    "previous": "← Previous",
+    "next": "Next →",
+    "page": "Page",
+    "of": "/"
+  },
+  "pokemon": {
+    "back": "← Back to catalogue",
+    "description": "Description",
+    "height": "Height",
+    "weight": "Weight",
+    "abilities": "Abilities",
+    "hidden": "(hidden)",
+    "no_description": "No description available.",
+    "stats": "Base stats",
+    "moves": "Moves",
+    "moves_level": "By level-up",
+    "moves_machine": "By TM / HM",
+    "moves_egg": "Egg",
+    "moves_tutor": "Tutor",
+    "moves_other": "Other",
+    "level_abbr": "Lv.",
+    "stat_names": {
+      "hp": "HP",
+      "attack": "Attack",
+      "defense": "Defense",
+      "special-attack": "Sp. Atk",
+      "special-defense": "Sp. Def",
+      "speed": "Speed"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import { getPokemon, getPokemonSpecies, getAbilityDetail, getPokemonList, getIdFromUrl } from '@/app/lib/pokemon'
+import { getPokemon, getPokemonSpecies, getAbilityDetail, getPokemonList, getIdFromUrl, getLocalizedName } from '@/app/lib/pokemon'
 import TypeBadge from '@/app/components/TypeBadge'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import BackButton from '@/app/components/BackButton'
@@ -77,6 +77,7 @@ export default async function PokemonPage({
     })
   )
 
+  const localizedName = species ? getLocalizedName(species, lang, pokemon.name) : pokemon.name
   const description = species ? getDescription(species, lang) : ''
   const moves = groupMoves(pokemon)
 
@@ -99,7 +100,7 @@ export default async function PokemonPage({
           ) : (
             <div className="size-48 bg-background rounded-full" />
           )}
-          <h1 className="text-3xl font-bold capitalize">{pokemon.name}</h1>
+          <h1 className="text-3xl font-bold capitalize">{localizedName}</h1>
           <div className="flex gap-2">
             {pokemon.types.map((t) => (
               <TypeBadge key={t.type.name} type={t.type.name} lang={lang} />

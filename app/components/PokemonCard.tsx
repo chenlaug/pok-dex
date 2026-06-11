@@ -5,10 +5,11 @@ import TypeBadge from './TypeBadge'
 import type { Pokemon } from '@/app/lib/types'
 import type { Locale } from '@/app/[lang]/dictionaries'
 
-export default function PokemonCard({ pokemon, lang }: { pokemon: Pokemon; lang: Locale }) {
+export default function PokemonCard({ pokemon, lang, localizedName }: { pokemon: Pokemon; lang: Locale; localizedName?: string }) {
   const image =
     pokemon.sprites.other['official-artwork'].front_default ??
     pokemon.sprites.front_default
+  const displayName = localizedName ?? pokemon.name
 
   return (
     <Link href={`/${lang}/pokemon/${pokemon.id}`}>
@@ -20,7 +21,7 @@ export default function PokemonCard({ pokemon, lang }: { pokemon: Pokemon; lang:
           {image ? (
             <Image
               src={image}
-              alt={pokemon.name}
+              alt={displayName}
               width={96}
               height={96}
               className="drop-shadow"
@@ -28,7 +29,7 @@ export default function PokemonCard({ pokemon, lang }: { pokemon: Pokemon; lang:
           ) : (
             <div className="size-24 bg-muted rounded-full" />
           )}
-          <p className="font-semibold capitalize text-sm">{pokemon.name}</p>
+          <p className="font-semibold capitalize text-sm">{displayName}</p>
           <div className="flex gap-1 flex-wrap justify-center">
             {pokemon.types.map((t) => (
               <TypeBadge key={t.type.name} type={t.type.name} lang={lang} />

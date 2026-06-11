@@ -55,6 +55,10 @@ export interface PokemonSpecies {
     language: { name: string }
     version: { name: string }
   }[]
+  names: {
+    name: string
+    language: { name: string }
+  }[]
 }
 
 export interface AbilityDetail {

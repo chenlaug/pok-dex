@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
 import { getDictionary, hasLocale, type Locale } from './dictionaries'
-import { getPokemonList, getPokemon, getIdFromUrl } from '@/app/lib/pokemon'
+import { getPokemonList, getPokemon, getPokemonSpecies, getLocalizedName, getIdFromUrl } from '@/app/lib/pokemon'
 import PokemonCard from '@/app/components/PokemonCard'
 import Pagination from '@/app/components/Pagination'
 
@@ -25,12 +25,20 @@ async function CatalogueGrid({
   const pokemons = await Promise.all(
     list.results.map((item) => getPokemon(getIdFromUrl(item.url)))
   )
+  const speciesList = await Promise.all(
+    pokemons.map((p) => getPokemonSpecies(p.id).catch(() => null))
+  )
 
   return (
     <>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-        {pokemons.map((p) => (
-          <PokemonCard key={p.id} pokemon={p} lang={lang} />
+        {pokemons.map((p, i) => (
+          <PokemonCard
+            key={p.id}
+            pokemon={p}
+            lang={lang}
+            localizedName={speciesList[i] ? getLocalizedName(speciesList[i]!, lang, p.name) : undefined}
+          />
         ))}
       </div>
       <Pagination

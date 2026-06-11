@@ -31,6 +31,10 @@ export async function getPokemonSpecies(id: number): Promise<PokemonSpecies> {
   return res.json()
 }
 
+export function getLocalizedName(species: PokemonSpecies, lang: string, fallback: string): string {
+  return species.names.find((n) => n.language.name === lang)?.name ?? fallback
+}
+
 export async function getAbilityDetail(name: string): Promise<AbilityDetail> {
   const res = await fetch(`${BASE}/ability/${name}`, {
     next: { revalidate: 86400 },

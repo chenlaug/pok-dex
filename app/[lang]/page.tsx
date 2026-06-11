@@ -7,6 +7,10 @@ import Pagination from '@/app/components/Pagination'
 
 const PAGE_SIZE = 24
 
+export function generateStaticParams() {
+  return [{ lang: 'fr' }, { lang: 'en' }]
+}
+
 async function CatalogueGrid({
   lang,
   page,

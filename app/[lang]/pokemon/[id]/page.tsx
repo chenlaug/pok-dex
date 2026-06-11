@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import { getPokemon, getPokemonSpecies, getAbilityDetail } from '@/app/lib/pokemon'
+import { getPokemon, getPokemonSpecies, getAbilityDetail, getPokemonList, getIdFromUrl } from '@/app/lib/pokemon'
 import TypeBadge from '@/app/components/TypeBadge'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import BackButton from '@/app/components/BackButton'
@@ -41,6 +41,14 @@ function groupMoves(pokemon: Awaited<ReturnType<typeof getPokemon>>) {
 
   levelUp.sort((a, b) => a.level - b.level)
   return { levelUp, machine, egg, tutor }
+}
+
+export async function generateStaticParams() {
+  const list = await getPokemonList(0, 151)
+  const locales = ['fr', 'en']
+  return list.results.flatMap((item) =>
+    locales.map((lang) => ({ lang, id: String(getIdFromUrl(item.url)) }))
+  )
 }
 
 export default async function PokemonPage({

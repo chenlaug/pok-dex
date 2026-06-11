@@ -62,7 +62,7 @@ export default async function PokemonPage({
   const dict = await getDictionary(lang as Locale)
 
   const [pokemon, species] = await Promise.all([
-    getPokemon(id),
+    getPokemon(id).catch(() => notFound()),
     getPokemonSpecies(parseInt(id)).catch(() => null),
   ])
 
